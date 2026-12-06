@@ -1,0 +1,43 @@
+# Compile l'app iOS sans signature et produit un fichier .ipa
+# à installer ensuite avec Sideloadly (qui s'occupe de la signature).
+name: Build iOS IPA (non signé)
+
+on:
+  workflow_dispatch:        # bouton "Run workflow" dans l'onglet Actions
+  push:
+    branches: [main]
+
+jobs:
+  build-ios:
+    runs-on: macos-latest
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Installer Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Afficher la version de Flutter
+        run: flutter --version
+
+      - name: Installer les dépendances
+        run: flutter pub get
+
+      - name: Compiler l'app iOS sans signature
+        run: flutter build ios --release --no-codesign
+
+      - name: Créer le fichier IPA
+        run: |
+          mkdir -p Payload
+          cp -R build/ios/iphoneos/Runner.app Payload/
+          zip -qry FuelPriceApp.ipa Payload
+
+      - name: Mettre l'IPA à disposition
+        uses: actions/upload-artifact@v4
+        with:
+          name: FuelPriceApp-ipa
+          path: FuelPriceApp.ipa
+          retention-days: 14
