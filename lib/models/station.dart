@@ -2,6 +2,8 @@ import "carburant.dart";
 
 class Station {
   Station({
+    required this.id,
+    required this.branding,
     required this.ville,
     required this.cp,
     required this.adresse,
@@ -12,6 +14,8 @@ class Station {
     required this.tousLesCarburants
   });
 
+  final int id;
+  final String branding;
   final String ville;
   final String cp;
   final String adresse;
@@ -21,7 +25,9 @@ class Station {
   final String? rupture_type;
   final List<Carburant> tousLesCarburants;
 
-  factory Station.fromJson(Map<String, dynamic> json, String carburantChoisi) {
+  factory Station.fromJson(Map<String, dynamic> json, String carburantChoisi, Map<String, dynamic> enseignes) {
+    final id = json['id'] as int;
+    final branding = enseignes[id.toString()] ?? 'Station';
     final ville = json['ville'] as String;
     final cp = json['cp'] as String;
     final adresse = json['adresse'] as String;
@@ -40,6 +46,8 @@ class Station {
     .toList();
 
     return Station(
+      id: id,
+      branding: branding,
       ville: ville,
       cp: cp,
       adresse: adresse,

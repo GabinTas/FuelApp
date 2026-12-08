@@ -254,10 +254,18 @@ class StationResults extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        station.adresse,
+                        station.branding,
                         style: const TextStyle(
                           fontWeight: FontWeight.bold,
                           fontSize: 16,
+
+                        ),
+                      ),
+                      Text(
+                        station.adresse,
+                        style: const TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 12,
                         ),
                       ),
                       Text('${station.ville} - ${station.cp}'),

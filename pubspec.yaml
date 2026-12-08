@@ -11,7 +11,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  cupertino_icons: ^1.0.8
+  cupertino_icons: ^2.0.0
   http: ^1.6.0
 
 # Packages utilisés seulement pendant le développement
@@ -25,9 +25,11 @@ dev_dependencies:
 flutter_launcher_icons:
   android: true
   ios: true
-  image_path: "lib/assets/FuelAppLogo.png"
+  image_path: "assets/FuelAppLogo.png"
   remove_alpha_ios: true
 
 # Configuration Flutter
 flutter:
   uses-material-design: true
+  assets:
+    - assets/enseigne.json
